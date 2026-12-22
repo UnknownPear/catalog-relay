@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Catalog Relay · Feed inspector</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><div><strong><i></i>Catalog Relay</strong><span>Local workspace</span></div></header>
+<main>
+  <section class="top">
+    <div><small>IMPORT REVIEW</small><h1>Catalog changes</h1><p id="label">Sample batch · Tableware</p></div>
+    <nav><button id="open">Edit feed</button><button id="save">Export changes ↓</button></nav>
+  </section>
+  <section id="stats" aria-label="Batch totals"></section>
+  <section class="panel lab">
+    <small>SEARCH AUDIT</small>
+    <h2>Can a shopper actually buy it?</h2>
+    <p>Compare a product-level filter with one that checks the same variant for color, price and stock.</p>
+    <form id="probe">
+      <label>Color <select id="color"></select></label>
+      <label>Max price ($) <input type="number" id="cap" min="0" max="9999999" step="0.01" value="65" required></label>
+      <button>Check variants</button>
+    </form>
+    <div id="findings" aria-live="polite"></div>
+  </section>
+  <section class="panel">
+    <div class="bar">
+      <div id="filters" role="group" aria-label="Filter results"></div>
+      <input type="search" placeholder="Find a SKU or product" aria-label="Search rows" id="query">
+    </div>
+    <div class="scroll">
+      <table><thead><tr><th>SKU</th><th>Product</th><th>Source</th><th>Price</th><th>Stock</th><th>Action</th><th>Reason</th></tr></thead>
+      <tbody></tbody></table>
+    </div>
+    <footer aria-live="polite" id="footer"></footer>
+  </section>
+</main>
+<dialog aria-labelledby="heading">
+  <h2 id="heading">Edit batch</h2>
+  <p>Paste a JSON batch or load a local file. A new batch replaces the preview only.</p>
+  <input type="file" accept=".json" aria-label="Choose batch" id="file">
+  <textarea aria-label="Batch JSON" spellcheck="false"></textarea>
+  <p id="error" role="alert"></p>
+  <nav><button id="reset">Load sample</button><button id="cancel">Cancel</button><button id="check">Run checks</button></nav>
+</dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>
